@@ -16,7 +16,6 @@ def main() -> int:
     parser.add_argument("-l", "--length", type=int, default=20, help="Password length (default: 20; range: 8-256)")
     parser.add_argument("--no-symbols", action="store_true", help="Exclude punctuation characters")
     if len(sys.argv) == 1:
-            if len(sys.argv) == 1:
                 length = ask("Password length (8-256)", "20")
                 sys.argv.extend(["--length", length])
                 if not ask_yes_no("Include symbols?", True):
