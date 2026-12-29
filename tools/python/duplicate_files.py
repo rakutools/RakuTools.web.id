@@ -23,7 +23,7 @@ def main() -> int:
     parser = argparse.ArgumentParser(description="Find duplicate files under a directory without modifying them.")
     parser.add_argument("directory", type=Path)
     if len(sys.argv) == 1:
-                sys.argv.append(ask("Directory to scan"))
+        sys.argv.append(ask("Directory to scan"))
 
     args = parser.parse_args()
     if not args.directory.is_dir():
