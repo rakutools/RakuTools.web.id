@@ -10,7 +10,7 @@ def main():
     enable_color_output()
     banner("Duplicate Line Remover", "Remove duplicate lines while preserving order.")
     try:
-        return run_tool("line_dedupe", ask("Input", secret=false))
+        return run_tool("line_dedupe", ask("Input", secret=False))
     except Exception as exc:
         print(f"ERROR: {exc}", file=sys.stderr)
         return 1
