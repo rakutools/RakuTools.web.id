@@ -2,6 +2,9 @@
 """Calculate SHA-256 hashes for files. Originally created by RakuTools.
 https://rakutools.web.id
 """
+
+import sys
+from cli_ui import ask, ask_yes_no, banner, enable_color_output
 import argparse
 import hashlib
 from pathlib import Path
@@ -14,8 +17,20 @@ def digest_file(path: Path, chunk_size: int = 1024 * 1024) -> str:
     return hasher.hexdigest()
 
 def main() -> int:
+    enable_color_output()
+    banner("SHA-256 File Checker", "Calculate SHA-256 fingerprints for one or more files.")
     parser = argparse.ArgumentParser(description="Calculate SHA-256 hashes for one or more files.")
     parser.add_argument("files", nargs="+", type=Path, help="Files to hash")
+    if len(sys.argv) == 1:
+            if len(sys.argv) == 1:
+                while True:
+                    item = ask("File path (blank to finish)")
+                    if not item:
+                        break
+                    sys.argv.append(item)
+                if len(sys.argv) == 1:
+                    parser.error("at least one file path is required")
+
     args = parser.parse_args()
     failed = False
     for path in args.files:
