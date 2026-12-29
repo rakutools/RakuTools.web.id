@@ -18,14 +18,14 @@ def main() -> int:
     parser.add_argument("--minify", action="store_true", help="Output compact JSON")
     parser.add_argument("--sort-keys", action="store_true", help="Sort object keys")
     if len(sys.argv) == 1:
-                item = ask("JSON file path")
-                if not item:
-                    parser.error("a JSON file path is required in interactive mode")
-                sys.argv.append(item)
-                if ask_yes_no("Minify JSON?", False):
-                    sys.argv.append("--minify")
-                if ask_yes_no("Sort object keys?", False):
-                    sys.argv.append("--sort-keys")
+        item = ask("JSON file path")
+        if not item:
+            parser.error("a JSON file path is required in interactive mode")
+        sys.argv.append(item)
+        if ask_yes_no("Minify JSON?", False):
+            sys.argv.append("--minify")
+        if ask_yes_no("Sort object keys?", False):
+            sys.argv.append("--sort-keys")
 
     args = parser.parse_args()
 
