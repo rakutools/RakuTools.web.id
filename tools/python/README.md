@@ -1,116 +1,127 @@
-# RakuTools Python CLI Scripts
+# RakuTools Python CLI Collection
 
-Small command-line utilities that use the Python 3 standard library. No third-party packages are required.
+**Free interactive terminal utilities by [RakuTools](https://rakutools.web.id/).**
 
-Every script includes RakuTools attribution. See the repository [LICENSE](../../LICENSE) for usage and redistribution terms.
+Every utility has a branded RakuTools banner, colored terminal feedback on supported terminals, interactive prompts when run without arguments, and direct command-line usage for automation.
+
+## Quick start
+
+```bash
+git clone https://github.com/rakutools/RakuTools.web.id.git
+cd RakuTools.web.id/tools/python
+python3 menu.py
+```
+
+The interactive launcher lets you select any of the 15 utilities. To run an individual utility, use `python3 script_name.py`.
 
 ## Requirements
 
-- Python 3.8 or newer
-- A terminal (Linux, macOS, or Windows)
+- Python 3.8 or newer.
+- No third-party Python packages required.
+- A terminal that supports ANSI colors for colored output.
 
-Run scripts with `python3` (or `python` on Windows):
+## Tool catalog and explanations
 
-| Script | Purpose | Example |
+| Script | What it does | Example |
 | --- | --- | --- |
-| `sha256sum.py` | Calculate SHA-256 hashes of files | `python3 sha256sum.py file.zip` |
-| `jsonfmt.py` | Validate and format JSON | `python3 jsonfmt.py data.json` |
-| `password_gen.py` | Generate a secure random password | `python3 password_gen.py --length 24` |
-| `urlparse_cli.py` | Inspect URL components without connecting | `python3 urlparse_cli.py https://example.com/path?a=1` |
-| `tcp_check.py` | Test one TCP host and port | `python3 tcp_check.py example.com 443` |
+| `sha256sum.py` | Calculates SHA-256 hashes of files. Useful for integrity checks and comparing downloaded artifacts. | `python3 sha256sum.py archive.zip` |
+| `jsonfmt.py` | Parses JSON to validate syntax, pretty-print, minify, or sort keys. | `python3 jsonfmt.py data.json` |
+| `password_gen.py` | Generates passwords with Python's cryptographically secure `secrets` module. | `python3 password_gen.py --length 32` |
+| `urlparse_cli.py` | Splits an HTTP(S) URL into scheme, hostname, port, path, query, and fragment. It does not connect to the URL. | `python3 urlparse_cli.py https://example.com/api` |
+| `tcp_check.py` | Attempts one TCP connection to a host and port to check basic reachability. | `python3 tcp_check.py example.com 443` |
+| `base64_tool.py` | Encodes UTF-8 text to Base64 or decodes Base64 text. Base64 is encoding, not encryption. | `python3 base64_tool.py --encode "RakuTools"` |
+| `url_codec.py` | Percent-encodes or decodes a URL component. | `python3 url_codec.py --encode "hello world"` |
+| `text_stats.py` | Reports character, word, line, and UTF-8 byte counts for a text file. | `python3 text_stats.py notes.txt` |
+| `csv_to_json.py` | Converts a CSV file with a header row into a JSON array of objects. | `python3 csv_to_json.py data.csv -o data.json` |
+| `regex_test.py` | Finds matches for a Python regular expression and reports match offsets. | `python3 regex_test.py "\\d+" "abc123"` |
+| `dns_lookup.py` | Resolves host addresses using the system DNS resolver. | `python3 dns_lookup.py example.com` |
+| `tls_inspect.py` | Opens a TLS connection and displays certificate and negotiated TLS details. | `python3 tls_inspect.py example.com` |
+| `http_headers.py` | Sends one HTTP HEAD request and displays the response status and headers. | `python3 http_headers.py https://example.com` |
+| `jwt_decode.py` | Decodes JWT header and payload JSON locally for inspection. It does not validate the signature or claims. | `python3 jwt_decode.py "$TOKEN"` |
+| `duplicate_files.py` | Finds duplicate files by size and SHA-256. It never deletes or modifies files. | `python3 duplicate_files.py ./downloads` |
 
-## Additional utilities (10 more scripts)
+## Interactive mode
 
+Run a script without arguments to start its prompts:
 
-| `base64_tool.py` | Encode/decode Base64 | `python3 base64_tool.py --encode "hello"` |
-| `url_codec.py` | Percent-encode/decode URL components | `python3 url_codec.py --encode "hello world"` |
-| `text_stats.py` | Count words, lines, characters, and bytes | `python3 text_stats.py notes.txt` |
-| `csv_to_json.py` | Convert CSV to JSON | `python3 csv_to_json.py data.csv -o data.json` |
-| `regex_test.py` | Test a Python regular expression | `python3 regex_test.py "\\d+" "abc123"` |
-| `dns_lookup.py` | Resolve host addresses via system DNS | `python3 dns_lookup.py example.com` |
-| `tls_inspect.py` | Inspect a TLS certificate | `python3 tls_inspect.py example.com` |
-| `http_headers.py` | Fetch HTTP response headers with HEAD | `python3 http_headers.py https://example.com` |
-| `jwt_decode.py` | Decode JWT header and payload locally | `python3 jwt_decode.py "$TOKEN"` |
-| `duplicate_files.py` | Find duplicate files by SHA-256 | `python3 duplicate_files.py ./downloads` |
-
-
-## Examples
-
-### SHA-256
 ```bash
+python3 password_gen.py
+python3 base64_tool.py
+python3 dns_lookup.py
+python3 tls_inspect.py
+```
+
+The tool displays its RakuTools banner and asks for the required input. JWT input is requested with terminal echo disabled where supported.
+
+## Command-line examples
+
+```bash
+# File integrity
 python3 sha256sum.py archive.zip document.pdf
-```
 
-### JSON formatting and validation
-```bash
+# JSON validation and formatting
 python3 jsonfmt.py response.json
-python3 jsonfmt.py response.json --minify
-cat response.json | python3 jsonfmt.py --sort-keys
-```
+python3 jsonfmt.py response.json --minify --sort-keys
 
-### Password generation
-```bash
+# Password generation
 python3 password_gen.py --length 32
 python3 password_gen.py --length 20 --no-symbols
-```
 
-### URL inspection
-```bash
-python3 urlparse_cli.py 'https://example.com:8443/api/items?limit=10'
-```
+# URL parsing and encoding
+python3 urlparse_cli.py 'https://example.com:8443/api?limit=10'
+python3 url_codec.py --encode 'hello world & tools'
 
-This parses the URL locally and does not send a request.
-
-### TCP connectivity check
-```bash
-python3 tcp_check.py example.com 443 --timeout 5
-```
-
-This makes a single TCP connection attempt. Only test hosts and services you own or are explicitly authorized to assess. A timeout or failed connection does not prove that a service is offline; firewalls and network filtering can affect the result.
-
-## Notes
-
-- These are standalone scripts, not an installed package.
-- Do not pass passwords, API keys, or other secrets as command-line arguments if your environment records shell history or process arguments.
-- Review each script before running it in a production environment.
-
----
-**RakuTools** · [https://rakutools.web.id](https://rakutools.web.id)
-
-
-## Additional usage examples
-
-```bash
 # Base64
-python3 base64_tool.py --encode "RakuTools"
-python3 base64_tool.py --decode "UmFrdVRvb2xz"
+python3 base64_tool.py --encode 'RakuTools'
+python3 base64_tool.py --decode 'UmFrdVRvb2xz'
 
-# URL component encoding
-python3 url_codec.py --encode "hello world & tools"
-
-# Text statistics
+# Text and data conversion
 python3 text_stats.py README.md
+python3 csv_to_json.py input.csv --output output.json
 
-# CSV to JSON
-python3 csv_to_json.py users.csv --output users.json
+# Regex
+python3 regex_test.py '\\badmin\\b' 'admin user'
 
-# Regex test
-python3 regex_test.py "\\badmin\\b" "admin user"
-
-# DNS resolution
+# Authorized network diagnostics
 python3 dns_lookup.py example.com
-
-# TLS certificate inspection
+python3 tcp_check.py example.com 443 --timeout 5
 python3 tls_inspect.py example.com --port 443
-
-# HTTP response headers
 python3 http_headers.py https://example.com
 
-# Decode a JWT (signature is not verified)
+# Local JWT inspection and duplicate search
 python3 jwt_decode.py "$TOKEN"
-
-# Find duplicate files (read-only)
 python3 duplicate_files.py ./downloads
 ```
 
-Network utilities send requests or open connections to the specified host. Use them only on systems you own or are authorized to test. JWT decoding is for inspection only and does not validate signatures or claims.
+## Color and terminal behavior
+
+- Cyan: general output and prompts.
+- Green: successful results and positive states.
+- Yellow: warnings, timeouts, and skipped items.
+- Red: errors and invalid input.
+- Blue: RakuTools branding and section separators.
+
+Colors are automatically disabled when output is not a TTY, when `NO_COLOR` is set, or when `TERM=dumb`. The tools remain usable in terminals without color support.
+
+## Security and privacy notes
+
+1. **Network scope:** DNS, TCP, TLS, and HTTP tools send queries or connections to the supplied host. Only test assets you own or are explicitly authorized to assess.
+2. **HTTP behavior:** the header checker sends a single HEAD request; some servers do not implement HEAD or return different behavior from GET.
+3. **TLS verification:** the TLS inspector uses the platform's default certificate verification. A failed handshake may be caused by trust, hostname, or network configuration.
+4. **JWT:** decoding is not verification. Treat all decoded claims as untrusted until the signature and claims are independently validated.
+5. **Password output:** generated passwords are printed to the terminal. Avoid terminal recording, shared sessions, or copying secrets into shell history.
+6. **File handling:** hash and duplicate tools read file contents. The duplicate finder is read-only; CSV conversion writes only to the output path you specify.
+
+## RakuTools attribution and license
+
+Each script includes RakuTools branding and the official website:
+
+```text
+Originally created by RakuTools — https://rakutools.web.id
+```
+
+See the repository [LICENSE](../../LICENSE). Retain the copyright, license, and attribution notice when redistributing copies or substantial portions of the scripts.
+
+---
+
+**RakuTools** · [https://rakutools.web.id](https://rakutools.web.id)
