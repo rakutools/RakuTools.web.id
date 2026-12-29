@@ -2,14 +2,24 @@
 """Fetch and display HTTP response headers. Use only against authorized targets.
 Originally created by RakuTools. https://rakutools.web.id
 """
+
+import sys
+from cli_ui import ask, ask_yes_no, banner, enable_color_output
 import argparse
 import urllib.error
 import urllib.request
 
 def main() -> int:
+    enable_color_output()
+    banner("HTTP Response Headers", "Send one HEAD request and display the HTTP response headers.")
     parser = argparse.ArgumentParser(description="Send one HEAD request and display response headers.")
     parser.add_argument("url", help="HTTP or HTTPS URL")
     parser.add_argument("--timeout", type=float, default=8.0)
+    if len(sys.argv) == 1:
+            if len(sys.argv) == 1:
+                sys.argv.append(ask("HTTP or HTTPS URL"))
+                sys.argv.extend(["--timeout", ask("Timeout in seconds", "8")])
+
     args = parser.parse_args()
     if not args.url.startswith(("http://", "https://")):
         parser.error("URL must begin with http:// or https://")
