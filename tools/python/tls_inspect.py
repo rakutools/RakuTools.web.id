@@ -18,8 +18,8 @@ def main() -> int:
     parser.add_argument("--port", type=int, default=443)
     parser.add_argument("--timeout", type=float, default=5.0)
     if len(sys.argv) == 1:
-                sys.argv.append(ask("Authorized hostname"))
-                sys.argv.extend(["--port", ask("TLS port", "443"), "--timeout", ask("Timeout in seconds", "5")])
+        sys.argv.append(ask("Authorized hostname"))
+        sys.argv.extend(["--port", ask("TLS port", "443"), "--timeout", ask("Timeout in seconds", "5")])
 
     args = parser.parse_args()
     if not 1 <= args.port <= 65535:
