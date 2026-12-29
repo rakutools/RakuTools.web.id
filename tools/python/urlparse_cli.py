@@ -14,7 +14,6 @@ def main() -> int:
     parser = argparse.ArgumentParser(description="Parse a URL and display its components. No HTTP request is sent.")
     parser.add_argument("url", help="URL to inspect")
     if len(sys.argv) == 1:
-            if len(sys.argv) == 1:
                 sys.argv.append(ask("HTTP or HTTPS URL"))
 
     args = parser.parse_args()
