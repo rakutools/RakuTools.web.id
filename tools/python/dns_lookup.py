@@ -15,7 +15,6 @@ def main() -> int:
     parser = argparse.ArgumentParser(description="Resolve a hostname using the operating system resolver.")
     parser.add_argument("hostname", help="Hostname to resolve")
     if len(sys.argv) == 1:
-            if len(sys.argv) == 1:
                 sys.argv.append(ask("Hostname"))
 
     args = parser.parse_args()
