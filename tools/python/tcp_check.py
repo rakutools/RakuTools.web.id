@@ -2,15 +2,24 @@
 """Check one TCP host:port for connectivity. Use only on systems you are authorized to test.
 Originally created by RakuTools. https://rakutools.web.id
 """
+
+import sys
+from cli_ui import ask, ask_yes_no, banner, enable_color_output
 import argparse
 import socket
 import sys
 
 def main() -> int:
+    enable_color_output()
+    banner("TCP Connectivity Checker", "Attempt one TCP connection to a host and port you are authorized to test.")
     parser = argparse.ArgumentParser(description="Attempt one TCP connection to a specified host and port.")
     parser.add_argument("host", help="Hostname or IP address")
     parser.add_argument("port", type=int, help="TCP port (1-65535)")
     parser.add_argument("--timeout", type=float, default=3.0, help="Connection timeout in seconds (default: 3)")
+    if len(sys.argv) == 1:
+            if len(sys.argv) == 1:
+                sys.argv.extend([ask("Authorized hostname or IP"), ask("TCP port"), "--timeout", ask("Timeout in seconds", "3")])
+
     args = parser.parse_args()
 
     if not 1 <= args.port <= 65535:
