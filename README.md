@@ -77,6 +77,24 @@ Read the repository's [Security Policy](SECURITY.md) for additional guidance.
 
 Suggestions and improvements are welcome. Before proposing a change, read the [Contribution Guidelines](CONTRIBUTING.md). Do not submit secrets, private user data, or production credentials.
 
+## Free terminal scripts
+
+RakuTools also publishes a collection of free, interactive command-line utilities for developers and security practitioners. The scripts include colored terminal output, usage explanations, and a shared interactive launcher.
+
+- **[Browse all free scripts](tools/README.md)**
+- **[Python CLI collection and documentation](tools/python/README.md)**
+- **[Launch the interactive menu](tools/python/menu.py)**
+
+Run the collection locally:
+
+```bash
+git clone https://github.com/rakutools/RakuTools.web.id.git
+cd RakuTools.web.id/tools/python
+python3 menu.py
+```
+
+Official website: [RakuTools - Free Online Tools](https://rakutools.web.id/).
+
 ## License
 
 The reusable scripts in this repository are distributed under the [MIT License](LICENSE), with an additional requirement to retain the RakuTools attribution notice in copies or substantial portions of the Software.
