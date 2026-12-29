@@ -12,7 +12,7 @@ cd RakuTools.web.id/tools/python
 python3 menu.py
 ```
 
-The interactive launcher lets you select any of the 35 utilities. To run an individual utility, use `python3 script_name.py`.
+The interactive launcher lets you select any of the 100 utilities. To run an individual utility, use `python3 script_name.py`.
 
 ## Requirements
 
@@ -145,3 +145,20 @@ See the repository [LICENSE](../../LICENSE). Retain the copyright, license, and 
 ---
 
 **RakuTools** · [https://rakutools.web.id](https://rakutools.web.id)
+
+
+## Additional tools (36–100)
+
+The launcher includes 100 numbered entries. The expanded scripts cover:
+
+| Area | Utilities |
+| --- | --- |
+| Text | Hex and binary codecs, ROT13, Caesar, slug generation, case conversion, reversal, metrics, frequency analysis, line sorting, numbering, deduplication, and whitespace cleanup |
+| Encoding and data | Base64, URL component encoding, HTML entities, JSON formatting/validation/key sorting, JWT payload decoding, CSV inspection, XML validation, and INI parsing |
+| Network | IP validation, CIDR inspection, DNS resolution, reverse DNS, URL parsing, HTTP status explanations, and query-string parsing/building |
+| Cryptography | Secure tokens, UUIDs, secure random integers, HMAC-SHA256, SHA-256, SHA-512, SHA3-256, MD5, and entropy estimation |
+| Developer and security | Regex syntax checks, MIME guessing, password policy/strength heuristics, CSP templates, and HTTP security-header templates |
+
+Most scripts run as `python3 script_name.py` and prompt for input. The shared `extra_engine.py` contains reusable operations; `cli_ui.py` provides interactive prompts, the branded banner, and ANSI color handling.
+
+**Limitations:** JWT decoding is not signature verification. Password checks are heuristics and do not query breached-password databases. MD5 and SHA-1 are included only for legacy compatibility. Generated CSP and security-header templates require review before production deployment.
