@@ -10,7 +10,7 @@ def main():
     enable_color_output()
     banner("Word Frequency Counter", "Show the most common words in entered text.")
     try:
-        return run_tool("word_frequency", ask("Input", secret=false))
+        return run_tool("word_frequency", ask("Input", secret=False))
     except Exception as exc:
         print(f"ERROR: {exc}", file=sys.stderr)
         return 1
