@@ -1,0 +1,9 @@
+#!/usr/bin/env -S npx tsx
+// RakuTools TypeScript CLI — https://rakutools.web.id
+import { createInterface } from "node:readline/promises";
+import { stdin as input, stdout as output } from "node:process";
+import { createHash } from "node:crypto";
+const rl=createInterface({input,output});
+const ask=async(q:string)=>(await rl.question("\x1b[36m"+q+"\x1b[0m ")).trimEnd();
+const names=["Text statistics","Reverse text","Uppercase","Lowercase","Slugify","Palindrome check","Sort lines","Remove duplicate lines","SHA-256 digest","ROT13"];
+async function main(){console.log("\x1b[32mRakuTools TypeScript Toolkit\x1b[0m | https://rakutools.web.id");names.forEach((n,i)=>console.log(`${i+1}. ${n}`));const n=Number(await ask("Select tool (1-10):"));if(!Number.isInteger(n)||n<1||n>10){console.log("Invalid selection");rl.close();return;}const s=(await ask("Input text (use \\n for new lines):")).replace(/\\n/g,"\n");let r="";switch(n){case 1:r=`Characters: ${[...s].length}\nWords: ${s.trim()?s.trim().split(/\s+/).length:0}\nLines: ${s.split("\n").length}\nBytes: ${Buffer.byteLength(s)}`;break;case 2:r=[...s].reverse().join("");break;case 3:r=s.toUpperCase();break;case 4:r=s.toLowerCase();break;case 5:r=s.normalize("NFKD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");break;case 6:{const x=s.replace(/\s/g,"").toLowerCase();r=x===[...x].reverse().join("")?"Palindrome":"Not a palindrome";break;}case 7:r=s.split("\n").sort().join("\n");break;case 8:r=[...new Set(s.split("\n"))].join("\n");break;case 9:r=createHash("sha256").update(s).digest("hex");break;case 10:r=s.replace(/[a-z]/gi,ch=>String.fromCharCode((ch<="Z"?65:97)+(ch.charCodeAt(0)-(ch<="Z"?65:97)+13)%26));}console.log("\n\x1b[33mResult:\x1b[0m\n"+r);rl.close();}main().catch(e=>{console.error(e);rl.close();process.exitCode=1;});
