@@ -28,7 +28,7 @@ The launcher opens an interactive menu containing the available Python utilities
 
 | Directory | Description | Guide |
 | --- | --- | --- |
-| `python/` | Interactive Python terminal utilities | [Python CLI guide](python/README.md) |
+| `python/` | 35 interactive Python terminal utilities | [Python CLI guide](python/README.md) |
 
 ## Python CLI tools
 
@@ -49,6 +49,26 @@ The launcher opens an interactive menu containing the available Python utilities
 | HTTP Response Headers | Send one HEAD request and display response headers. |
 | JWT Decoder | Decode JWT header and payload locally; does not verify the signature. |
 | Duplicate File Finder | Identify duplicate files by SHA-256 without changing or deleting files. |
+| UUID Generator | Generate UUIDv4 identifiers using secure randomness. |
+| Unix Timestamp Converter | Convert Unix timestamps and ISO-8601 dates. |
+| IP Subnet Calculator | Inspect IPv4/IPv6 CIDR network details. |
+| IP Address Validator | Validate an IP literal and display address classifications. |
+| Port List Normalizer | Normalize port lists and ranges; performs no network scan. |
+| File Size Analyzer | Show file size in bytes and human-readable units. |
+| Directory Tree Viewer | Display a bounded directory tree, skipping hidden entries. |
+| Text Diff Viewer | Compare two UTF-8 text files using a unified diff. |
+| URL Query Inspector | Parse and display decoded URL query parameters without making requests. |
+| HTML Entity Codec | Encode or decode HTML entities. |
+| JSON Lines Validator | Validate JSONL records and report malformed line numbers. |
+| CSV Profiler | Summarize CSV row counts, empty cells, and distinct values per column. |
+| Log Pattern Analyzer | Count common severity labels in a local text log. |
+| Environment Variable Auditor | List environment variable names and mask likely sensitive values. |
+| ZIP Archive Inspector | List ZIP members and sizes without extracting archive contents. |
+| HMAC-SHA256 Calculator | Calculate an HMAC-SHA256 digest for a message and secret key. |
+| Secure Token Generator | Generate URL-safe random tokens using Python secrets. |
+| Text Hash Calculator | Calculate SHA-256, SHA-512, and BLAKE2b text digests. |
+| Markdown Link Extractor | Extract Markdown link destinations from a local file; does not fetch URLs. |
+| Cron Expression Helper | Check basic five-field numeric cron syntax; does not schedule jobs. |
 
 ## Interface standards
 
