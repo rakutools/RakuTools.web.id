@@ -2,14 +2,26 @@
 """Generate cryptographically secure passwords. Originally created by RakuTools.
 https://rakutools.web.id
 """
+
+import sys
+from cli_ui import ask, ask_yes_no, banner, enable_color_output
 import argparse
 import secrets
 import string
 
 def main() -> int:
+    enable_color_output()
+    banner("Secure Password Generator", "Generate cryptographically secure random passwords.")
     parser = argparse.ArgumentParser(description="Generate a random password using Python's secrets module.")
     parser.add_argument("-l", "--length", type=int, default=20, help="Password length (default: 20; range: 8-256)")
     parser.add_argument("--no-symbols", action="store_true", help="Exclude punctuation characters")
+    if len(sys.argv) == 1:
+            if len(sys.argv) == 1:
+                length = ask("Password length (8-256)", "20")
+                sys.argv.extend(["--length", length])
+                if not ask_yes_no("Include symbols?", True):
+                    sys.argv.append("--no-symbols")
+
     args = parser.parse_args()
 
     if not 8 <= args.length <= 256:
