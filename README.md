@@ -83,7 +83,9 @@ RakuTools also publishes a collection of free, interactive command-line utilitie
 
 - **[Browse all free scripts](tools/README.md)**
 - **[Python CLI collection and documentation](tools/python/README.md)**
-- **[Launch the interactive menu](tools/python/menu.py)**
+- **[PHP CLI collection and documentation](tools/php/README.md)**
+- **[Launch the Python menu](tools/python/menu.py)**
+- **[Launch the PHP menu](tools/php/menu.php)**
 
 Run the collection locally:
 
@@ -91,6 +93,10 @@ Run the collection locally:
 git clone https://github.com/rakutools/RakuTools.web.id.git
 cd RakuTools.web.id/tools/python
 python3 menu.py
+
+# PHP collection
+cd ../php
+php menu.php
 ```
 
 Official website: [RakuTools - Free Online Tools](https://rakutools.web.id/).
