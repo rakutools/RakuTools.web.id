@@ -1,0 +1,27 @@
+# Environment and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+secrets/
+config.local.php
+
+# Dependencies
+/vendor/
+/node_modules/
+
+# Runtime and temporary files
+/cache/
+/tmp/
+/temp/
+/logs/
+*.log
+
+# Local and editor files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+*.swo
