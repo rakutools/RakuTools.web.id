@@ -95,7 +95,8 @@ def run_tool(op,value):
         checks={"length >= 12":len(value)>=12,"lowercase":any(x.islower() for x in value),"uppercase":any(x.isupper() for x in value),"digit":any(x.isdigit() for x in value),"symbol":any(x in string.punctuation for x in value)}; out="\n".join(("PASS " if ok else "FAIL ")+k for k,ok in checks.items())
     elif op=="csp_template": out="default-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'self'; upgrade-insecure-requests"
     elif op=="security_headers": out="\n".join(["X-Content-Type-Options: nosniff","Referrer-Policy: strict-origin-when-cross-origin","Content-Security-Policy: default-src 'self'; object-src 'none'; base-uri 'self'","Permissions-Policy: camera=(), microphone=(), geolocation=()","Strict-Transport-Security: max-age=31536000; includeSubDomains"])
-    elif op=="html_entity_count": out=f"Entities found: {len(re.findall(r'&(?:[A-Za-z]+|#\\d+|#x[0-9A-Fa-f]+);',value))}"
+    elif op=="html_entity_count":
+        count=len(re.findall(r"&(?:[A-Za-z]+|#d+|#x[0-9A-Fa-f]+);",value)); out=f"Entities found: {count}"
     else: raise ValueError("Unknown operation: "+op)
     print(out)
     return 0
