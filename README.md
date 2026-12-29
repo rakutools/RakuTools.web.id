@@ -77,6 +77,18 @@ Read the repository's [Security Policy](SECURITY.md) for additional guidance.
 
 Suggestions and improvements are welcome. Before proposing a change, read the [Contribution Guidelines](CONTRIBUTING.md). Do not submit secrets, private user data, or production credentials.
 
+## License
+
+The reusable scripts in this repository are distributed under the [MIT License](LICENSE), with an additional requirement to retain the RakuTools attribution notice in copies or substantial portions of the Software.
+
+Required attribution:
+
+```text
+Originally created by RakuTools — https://rakutools.web.id
+```
+
+You may use, modify, and redistribute the scripts, provided that the copyright, license, and RakuTools attribution notices are retained.
+
 ## Stay connected
 
 - **Website:** [RakuTools — Free Online Tools](https://rakutools.web.id/)
