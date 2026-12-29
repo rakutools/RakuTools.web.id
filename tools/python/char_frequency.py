@@ -10,7 +10,7 @@ def main():
     enable_color_output()
     banner("Character Frequency Counter", "Count character frequency in entered text.")
     try:
-        return run_tool("char_frequency", ask("Input", secret=false))
+        return run_tool("char_frequency", ask("Input", secret=False))
     except Exception as exc:
         print(f"ERROR: {exc}", file=sys.stderr)
         return 1
