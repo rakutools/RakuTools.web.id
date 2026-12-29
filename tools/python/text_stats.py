@@ -15,7 +15,7 @@ def main() -> int:
     parser = argparse.ArgumentParser(description="Count characters, words, lines, and UTF-8 bytes.")
     parser.add_argument("file", nargs="?", help="Text file; reads stdin when omitted")
     if len(sys.argv) == 1:
-                sys.argv.append(ask("Text file path"))
+        sys.argv.append(ask("Text file path"))
 
     args = parser.parse_args()
     try:
