@@ -17,9 +17,9 @@ def main() -> int:
     parser.add_argument("text", nargs="?", help="Text to test; reads stdin when omitted")
     parser.add_argument("-i", "--ignore-case", action="store_true")
     if len(sys.argv) == 1:
-                sys.argv.extend([ask("Regular expression"), ask("Text to test")])
-                if ask_yes_no("Ignore case?", False):
-                    sys.argv.append("--ignore-case")
+        sys.argv.extend([ask("Regular expression"), ask("Text to test")])
+        if ask_yes_no("Ignore case?", False):
+            sys.argv.append("--ignore-case")
 
     args = parser.parse_args()
     value = args.text if args.text is not None else sys.stdin.read()
