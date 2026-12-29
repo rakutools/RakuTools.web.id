@@ -22,7 +22,6 @@ def main() -> int:
     parser = argparse.ArgumentParser(description="Calculate SHA-256 hashes for one or more files.")
     parser.add_argument("files", nargs="+", type=Path, help="Files to hash")
     if len(sys.argv) == 1:
-            if len(sys.argv) == 1:
                 while True:
                     item = ask("File path (blank to finish)")
                     if not item:
