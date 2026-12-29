@@ -18,10 +18,10 @@ def main() -> int:
     parser.add_argument("file", help="Input CSV file with a header row")
     parser.add_argument("-o", "--output", help="Output JSON file; stdout when omitted")
     if len(sys.argv) == 1:
-                source = ask("Input CSV file path")
-                sys.argv.append(source)
-                if ask_yes_no("Save output to a JSON file?", True):
-                    sys.argv.extend(["--output", ask("Output JSON file path", "output.json")])
+        source = ask("Input CSV file path")
+        sys.argv.append(source)
+        if ask_yes_no("Save output to a JSON file?", True):
+            sys.argv.extend(["--output", ask("Output JSON file path", "output.json")])
 
     args = parser.parse_args()
     try:
