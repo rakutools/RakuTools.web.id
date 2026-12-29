@@ -16,8 +16,8 @@ def main() -> int:
     parser.add_argument("url", help="HTTP or HTTPS URL")
     parser.add_argument("--timeout", type=float, default=8.0)
     if len(sys.argv) == 1:
-                sys.argv.append(ask("HTTP or HTTPS URL"))
-                sys.argv.extend(["--timeout", ask("Timeout in seconds", "8")])
+        sys.argv.append(ask("HTTP or HTTPS URL"))
+        sys.argv.extend(["--timeout", ask("Timeout in seconds", "8")])
 
     args = parser.parse_args()
     if not args.url.startswith(("http://", "https://")):
