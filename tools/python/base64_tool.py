@@ -19,11 +19,11 @@ def main() -> int:
     mode.add_argument("-d", "--decode", action="store_true")
     parser.add_argument("text", nargs="?", help="Input text; reads stdin when omitted")
     if len(sys.argv) == 1:
-                mode = ask("Mode: encode or decode", "encode").lower()
-                if mode not in ("encode", "decode"):
-                    parser.error("mode must be encode or decode")
-                sys.argv.append("--encode" if mode == "encode" else "--decode")
-                sys.argv.append(ask("Text to process"))
+        mode = ask("Mode: encode or decode", "encode").lower()
+        if mode not in ("encode", "decode"):
+            parser.error("mode must be encode or decode")
+        sys.argv.append("--encode" if mode == "encode" else "--decode")
+        sys.argv.append(ask("Text to process"))
 
     args = parser.parse_args()
     value = args.text if args.text is not None else sys.stdin.read()
