@@ -2,12 +2,21 @@
 """Inspect and normalize URL components without making network requests.
 Originally created by RakuTools. https://rakutools.web.id
 """
+
+import sys
+from cli_ui import ask, ask_yes_no, banner, enable_color_output
 import argparse
 from urllib.parse import urlsplit, urlunsplit
 
 def main() -> int:
+    enable_color_output()
+    banner("URL Parser", "Inspect URL components locally without sending a network request.")
     parser = argparse.ArgumentParser(description="Parse a URL and display its components. No HTTP request is sent.")
     parser.add_argument("url", help="URL to inspect")
+    if len(sys.argv) == 1:
+            if len(sys.argv) == 1:
+                sys.argv.append(ask("HTTP or HTTPS URL"))
+
     args = parser.parse_args()
 
     try:
