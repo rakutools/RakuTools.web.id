@@ -18,7 +18,6 @@ def main() -> int:
     parser.add_argument("--minify", action="store_true", help="Output compact JSON")
     parser.add_argument("--sort-keys", action="store_true", help="Sort object keys")
     if len(sys.argv) == 1:
-            if len(sys.argv) == 1:
                 item = ask("JSON file path")
                 if not item:
                     parser.error("a JSON file path is required in interactive mode")
