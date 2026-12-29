@@ -34,6 +34,11 @@ The Python launcher opens an interactive menu containing 100 utilities. The PHP 
 | --- | --- | --- |
 | `python/` | 100 interactive Python terminal utilities | [Python CLI guide](python/README.md) |
 | `php/` | 10 interactive PHP terminal utilities | [PHP CLI guide](php/README.md) |
+| `javascript/` | 10 Node.js CLI utilities | [JavaScript guide](javascript/README.md) |
+| `typescript/` | 10 TypeScript CLI utilities | [TypeScript guide](typescript/README.md) |
+| `go/` | 10 Go CLI utilities | [Go guide](go/README.md) |
+| `rust/` | 10 Rust CLI utilities | [Rust guide](rust/README.md) |
+| `ruby/` | 10 Ruby CLI utilities | [Ruby guide](ruby/README.md) |
 
 ## Python CLI tools
 
