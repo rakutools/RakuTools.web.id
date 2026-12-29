@@ -2,6 +2,9 @@
 """Decode JWT header and payload without verifying its signature.
 Originally created by RakuTools. https://rakutools.web.id
 """
+
+import sys
+from cli_ui import ask, ask_yes_no, banner, enable_color_output
 import argparse
 import base64
 import json
@@ -12,8 +15,14 @@ def decode_segment(segment: str):
     return json.loads(base64.urlsafe_b64decode(padded.encode("ascii")))
 
 def main() -> int:
+    enable_color_output()
+    banner("JWT Decoder", "Decode JWT header and payload locally; signature is not verified.")
     parser = argparse.ArgumentParser(description="Decode JWT JSON sections locally; does NOT verify signatures.")
     parser.add_argument("token", nargs="?", help="JWT; reads stdin when omitted")
+    if len(sys.argv) == 1:
+            if len(sys.argv) == 1:
+                sys.argv.append(ask("JWT token (input is hidden)", secret=True))
+
     args = parser.parse_args()
     token = (args.token if args.token is not None else sys.stdin.read()).strip()
     parts = token.split(".")
