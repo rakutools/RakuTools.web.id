@@ -17,7 +17,6 @@ def main() -> int:
     parser.add_argument("port", type=int, help="TCP port (1-65535)")
     parser.add_argument("--timeout", type=float, default=3.0, help="Connection timeout in seconds (default: 3)")
     if len(sys.argv) == 1:
-            if len(sys.argv) == 1:
                 sys.argv.extend([ask("Authorized hostname or IP"), ask("TCP port"), "--timeout", ask("Timeout in seconds", "3")])
 
     args = parser.parse_args()
