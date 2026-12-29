@@ -20,15 +20,20 @@
 git clone https://github.com/rakutools/RakuTools.web.id.git
 cd RakuTools.web.id/tools/python
 python3 menu.py
+
+# PHP collection (open a second terminal or return to the repository root)
+cd ../php
+php menu.php
 ```
 
-The launcher opens an interactive menu containing all 100 Python utilities. You can also run each script directly. When no arguments are supplied, supported scripts ask for the required input interactively.
+The Python launcher opens an interactive menu containing 100 utilities. The PHP collection has its own 10-tool launcher. Both collections use interactive prompts and colored terminal output where supported.
 
 ## Available collections
 
 | Directory | Description | Guide |
 | --- | --- | --- |
 | `python/` | 100 interactive Python terminal utilities | [Python CLI guide](python/README.md) |
+| `php/` | 10 interactive PHP terminal utilities | [PHP CLI guide](php/README.md) |
 
 ## Python CLI tools
 
