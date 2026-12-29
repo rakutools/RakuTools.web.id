@@ -1,0 +1,10 @@
+#!/usr/bin/env node
+// RakuTools JavaScript CLI — https://rakutools.web.id
+const readline = require("node:readline/promises");
+const { stdin: input, stdout: output } = require("node:process");
+const crypto = require("node:crypto");
+const rl = readline.createInterface({ input, output });
+const c = { cyan:"\x1b[36m", green:"\x1b[32m", yellow:"\x1b[33m", reset:"\x1b[0m" };
+const ask = async (q) => (await rl.question(c.cyan+q+c.reset+" ")).trimEnd();
+const menu = ["Text statistics","Reverse text","Uppercase","Lowercase","Slugify","Palindrome check","Sort lines","Remove duplicate lines","SHA-256 digest","ROT13"];
+(async()=>{ console.log(c.green+"RakuTools JavaScript Toolkit"+c.reset+" | https://rakutools.web.id"); menu.forEach((x,i)=>console.log((i+1)+". "+x)); const n=Number(await ask("Select tool (1-10): ")); if(n<1||n>10||!Number.isInteger(n)){console.log("Invalid selection");rl.close();return;} const s=await ask("Input text (use \\n for new lines): "); const t=s.replace(/\\n/g,"\n"); let out; switch(n){case 1:out=`Characters: ${[...t].length}\nWords: ${t.trim()?t.trim().split(/\s+/).length:0}\nLines: ${t.split("\n").length}\nBytes: ${Buffer.byteLength(t)}`;break;case 2:out=[...t].reverse().join("");break;case 3:out=t.toUpperCase();break;case 4:out=t.toLowerCase();break;case 5:out=t.normalize("NFKD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");break;case 6:out=(t.replace(/\s/g,"").toLowerCase()=== [...t.replace(/\s/g,"").toLowerCase()].reverse().join("")?"Palindrome":"Not a palindrome");break;case 7:out=t.split("\n").sort().join("\n");break;case 8:out=[...new Set(t.split("\n"))].join("\n");break;case 9:out=crypto.createHash("sha256").update(t).digest("hex");break;case 10:out=t.replace(/[a-z]/gi,ch=>String.fromCharCode((ch<="Z"?65:97)+(ch.charCodeAt(0)-(ch<="Z"?65:97)+13)%26));} console.log("\n"+c.yellow+"Result:"+c.reset+"\n"+out);rl.close();})();
