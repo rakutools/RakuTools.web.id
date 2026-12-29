@@ -20,7 +20,6 @@ def main() -> int:
     parser = argparse.ArgumentParser(description="Decode JWT JSON sections locally; does NOT verify signatures.")
     parser.add_argument("token", nargs="?", help="JWT; reads stdin when omitted")
     if len(sys.argv) == 1:
-            if len(sys.argv) == 1:
                 sys.argv.append(ask("JWT token (input is hidden)", secret=True))
 
     args = parser.parse_args()
