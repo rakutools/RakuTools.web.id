@@ -22,13 +22,13 @@ cd RakuTools.web.id/tools/python
 python3 menu.py
 ```
 
-The launcher opens an interactive menu containing the available Python utilities. You can also run each script directly. When no arguments are supplied, supported scripts ask for the required input interactively.
+The launcher opens an interactive menu containing all 100 Python utilities. You can also run each script directly. When no arguments are supplied, supported scripts ask for the required input interactively.
 
 ## Available collections
 
 | Directory | Description | Guide |
 | --- | --- | --- |
-| `python/` | 35 interactive Python terminal utilities | [Python CLI guide](python/README.md) |
+| `python/` | 100 interactive Python terminal utilities | [Python CLI guide](python/README.md) |
 
 ## Python CLI tools
 
@@ -118,3 +118,19 @@ Originally created by RakuTools — https://rakutools.web.id
   <sub>Useful tools. One place. Ready when you are.</sub><br>
   <a href="https://rakutools.web.id/">rakutools.web.id</a>
 </p>
+
+
+## Expanded CLI collection (36–100)
+
+The launcher now exposes 100 numbered utilities. The expanded collection covers text transformation, encoding, JSON/JWT inspection, IP and DNS utilities, date conversion, hashing, password checks, HTTP metadata, and security-header templates.
+
+Start the collection with:
+
+```bash
+cd tools/python
+python3 menu.py
+```
+
+Run an individual utility with `python3 script_name.py`. See the [Python guide](python/README.md) for details.
+
+**Security notes:** JWT decoding does not verify signatures. Password strength checks are local heuristics, not breach checks. DNS utilities perform lookups only for the explicitly entered hostname or IP. MD5 and SHA-1 are for legacy compatibility, not security-sensitive integrity or authentication.
