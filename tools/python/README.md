@@ -12,7 +12,7 @@ cd RakuTools.web.id/tools/python
 python3 menu.py
 ```
 
-The interactive launcher lets you select any of the 15 utilities. To run an individual utility, use `python3 script_name.py`.
+The interactive launcher lets you select any of the 35 utilities. To run an individual utility, use `python3 script_name.py`.
 
 ## Requirements
 
@@ -39,6 +39,26 @@ The interactive launcher lets you select any of the 15 utilities. To run an indi
 | `http_headers.py` | Sends one HTTP HEAD request and displays the response status and headers. | `python3 http_headers.py https://example.com` |
 | `jwt_decode.py` | Decodes JWT header and payload JSON locally for inspection. It does not validate the signature or claims. | `python3 jwt_decode.py "$TOKEN"` |
 | `duplicate_files.py` | Finds duplicate files by size and SHA-256. It never deletes or modifies files. | `python3 duplicate_files.py ./downloads` |
+| `uuid_gen.py` | Generate UUIDv4 identifiers using secure randomness. | `python3 uuid_gen.py` |
+| `timestamp_tool.py` | Convert Unix timestamps and ISO-8601 dates. | `python3 timestamp_tool.py` |
+| `ip_subnet.py` | Inspect IPv4/IPv6 CIDR network details. | `python3 ip_subnet.py` |
+| `ipv4_validator.py` | Validate an IP literal and display address classifications. | `python3 ipv4_validator.py` |
+| `port_list_parser.py` | Normalize port lists and ranges; performs no network scan. | `python3 port_list_parser.py` |
+| `file_size.py` | Show file size in bytes and human-readable units. | `python3 file_size.py` |
+| `directory_tree.py` | Display a bounded directory tree, skipping hidden entries. | `python3 directory_tree.py` |
+| `text_diff.py` | Compare two UTF-8 text files using a unified diff. | `python3 text_diff.py` |
+| `query_inspector.py` | Parse and display decoded URL query parameters without making requests. | `python3 query_inspector.py` |
+| `html_entities.py` | Encode or decode HTML entities. | `python3 html_entities.py` |
+| `jsonl_check.py` | Validate JSONL records and report malformed line numbers. | `python3 jsonl_check.py` |
+| `csv_profile.py` | Summarize CSV row counts, empty cells, and distinct values per column. | `python3 csv_profile.py` |
+| `log_analyzer.py` | Count common severity labels in a local text log. | `python3 log_analyzer.py` |
+| `env_audit.py` | List environment variable names and mask likely sensitive values. | `python3 env_audit.py` |
+| `zip_inspect.py` | List ZIP members and sizes without extracting archive contents. | `python3 zip_inspect.py` |
+| `hmac_tool.py` | Calculate an HMAC-SHA256 digest for a message and secret key. | `python3 hmac_tool.py` |
+| `random_token.py` | Generate URL-safe random tokens using Python secrets. | `python3 random_token.py` |
+| `text_hash.py` | Calculate SHA-256, SHA-512, and BLAKE2b text digests. | `python3 text_hash.py` |
+| `markdown_links.py` | Extract Markdown link destinations from a local file; does not fetch URLs. | `python3 markdown_links.py` |
+| `cron_helper.py` | Check basic five-field numeric cron syntax; does not schedule jobs. | `python3 cron_helper.py` |
 
 ## Interactive mode
 
